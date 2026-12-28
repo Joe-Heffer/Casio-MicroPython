@@ -7,7 +7,7 @@ import random
 
 # ---- Settings: edit these to change the picture ----
 
-# Wolfram rule number, 0 to 255. Try 30, 90, 110 or 184.
+# Default Wolfram rule number, 0 to 255, used if you just press EXE.
 RULE = 30
 
 # Size of each cell in pixels. 1 gives the most detail, 2 or 3 is easier to see.
@@ -47,8 +47,26 @@ def first_row(width):
     return row
 
 
-def next_row(row):
-    """Return the next generation by applying RULE to each cell."""
+def ask_rule():
+    """Ask for a rule number. A blank answer gives RULE."""
+    while True:
+        try:
+            answer = input("Rule 0-255 [" + str(RULE) + "]: ").strip()
+        except EOFError:
+            return RULE
+        if not answer:
+            return RULE
+        try:
+            rule = int(answer)
+        except ValueError:
+            rule = -1
+        if 0 <= rule <= 255:
+            return rule
+        print("Enter a whole number, 0 to 255")
+
+
+def next_row(row, rule):
+    """Return the next generation by applying the rule to each cell."""
     width = len(row)
     new = [0] * width
     for i in range(width):
@@ -59,9 +77,9 @@ def next_row(row):
             left = row[i - 1] if i > 0 else 0
             right = row[i + 1] if i < width - 1 else 0
         # The three cells make a number from 0 to 7.
-        # Bit number <pattern> of RULE gives the new state.
+        # Bit number <pattern> of the rule gives the new state.
         pattern = left * 4 + row[i] * 2 + right
-        new[i] = (RULE >> pattern) & 1
+        new[i] = (rule >> pattern) & 1
     return new
 
 
@@ -75,7 +93,7 @@ def draw_row(row, y):
                     set_pixel(x + dx, y + dy, ALIVE)
 
 
-def draw():
+def draw(rule):
     clear_screen()
     width = SCREEN_WIDTH // CELL_SIZE
     height = SCREEN_HEIGHT // CELL_SIZE
@@ -84,10 +102,10 @@ def draw():
         draw_row(row, generation * CELL_SIZE)
         if generation % ROWS_PER_REFRESH == 0:
             show_screen()
-        row = next_row(row)
+        row = next_row(row, rule)
     if SHOW_TITLE:
-        draw_string(4, 4, "Rule " + str(RULE), TITLE, "small")
+        draw_string(4, 4, "Rule " + str(rule), TITLE, "small")
     show_screen()
 
 
-draw()
+draw(ask_rule())

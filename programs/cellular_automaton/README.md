@@ -13,13 +13,13 @@ Draws an elementary cellular automaton. A line of cells runs across the screen, 
 
 ## Controls
 
-None. The picture draws once. To change it, edit the settings at the top of the file.
+When the program starts, type a rule number from 0 to 255 and press EXE, or just press EXE for the default, Rule 30. Anything else asks again. The picture then draws once. To change other things, edit the settings at the top of the file.
 
 ## Settings
 
 | Constant | Default | Effect |
 |---|---|---|
-| `RULE` | `30` | Wolfram rule number, 0 to 255 |
+| `RULE` | `30` | Default rule number, used when the answer is blank |
 | `CELL_SIZE` | `2` | Width and height of each cell in pixels |
 | `RANDOM_START` | `False` | Start from a random row instead of one live cell in the middle |
 | `DENSITY` | `0.5` | Chance a cell starts alive when `RANDOM_START` is `True` |
@@ -44,7 +44,7 @@ The three cells above a new cell (left, centre, right) form a 3-bit number from 
 
 | | |
 |---|---|
-| Lines | 93 of 300 |
+| Lines | 111 of 300 |
 | Modules | `casioplot`, `random` |
 | Run time | Not yet measured on the calculator |
 
