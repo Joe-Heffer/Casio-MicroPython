@@ -28,6 +28,14 @@ Reads handwritten digits with a tiny formula by Miles Cranmer, with no training 
 
 [Details and accuracy](digit_reader/README.md)
 
+## Game of Life
+
+Conway's Game of Life on a board whose edges wrap round. It starts with random cells, and Up switches to a glider gun and other patterns. Pause with EXE or OK and step with the right arrow. The browser runner only shows the first board, because it cannot read keys.
+
+![The glider gun](game_of_life/screenshots/game_of_life-desktop.png)
+
+[Details and controls](game_of_life/README.md)
+
 ## Mandelbrot
 
 Draws the Mandelbrot set in colour across the whole `casioplot` screen, column by column. You can change the region and the number of iterations to zoom in.
