@@ -16,6 +16,12 @@ These are the limits that matter when writing programs for this repository. Wher
 
 `tools/check_programs.py` enforces the line count, line length, ASCII and module rules. `tools/micropython_test.py` runs each program under MicroPython 1.9.4 with an assumed 32 KB heap; change that figure in the script if a real calculator shows a different one.
 
+## Screen size
+
+Programs and the stand-in use one pair of constants, `SCREEN_WIDTH = 384` and `SCREEN_HEIGHT = 192`. Casio’s user’s guide gives the `casioplot` drawing range as x 0–383 and y 0–191. Casio’s product page gives the full display as 384 × 216 dots, so `casioplot` does not use the whole panel.
+
+**Unverified:** this project has not yet checked the 384 × 192 figure on a real calculator. The Casio pages were read through search-engine extracts because the Casio site could not be opened directly when this was written.
+
 ## Modules
 
 Casio’s guide lists these:
