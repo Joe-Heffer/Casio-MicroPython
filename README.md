@@ -57,7 +57,7 @@ docs/
 
 ## Development quick start
 
-You need Python 3.10 or later.
+You need Python 3.10 or later. On Linux or macOS, `make setup` then `make check` does everything below; the commands also work by hand.
 
 ```sh
 pip install -r requirements-dev.txt
@@ -83,9 +83,9 @@ If you want a fuller desktop emulation with a calculator frame, see [uniwix/casi
 
 ## What CI checks
 
-Every push and pull request runs these checks on GitHub Actions:
+Pull requests and pushes to `main` run these checks on GitHub Actions. A lint job also runs the [pre-commit](https://pre-commit.com/) hooks (whitespace, YAML, ruff, actionlint and the first check below).
 
-1. **Limits and layout** (`tools/check_programs.py`): 300 lines, 255 characters per line, ASCII only, no f-strings, and imports only from `casioplot`, `math`, `random`, `turtle` and `matplotlib.pyplot`.
+1. **Limits and layout** (`tools/check_programs.py`): 300 lines, 255 characters per line, ASCII only, no f-strings, imports only from `casioplot`, `math`, `random`, `turtle` and `matplotlib.pyplot`, and a listing in this README and `mkdocs.yml`.
 2. **Desktop smoke test** (`tools/smoke_test.py`) on Python 3.10 and 3.13: each `casioplot` program runs to the end with the Pillow stand-in, and the final screen is uploaded as a build artefact so you can look at it.
 3. **MicroPython 1.9.4** (`tools/micropython_test.py`): CI builds the same MicroPython version as the calculator from source. Every program must compile with its `mpy-cross` compiler. Each `casioplot` program then runs to the end in that interpreter with a 32 KB heap and a strict `casioplot` stand-in, which rejects:
     * non-integer coordinates

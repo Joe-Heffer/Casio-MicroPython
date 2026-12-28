@@ -10,6 +10,9 @@ For each programs/<name>/ folder this checks that:
   * it imports only modules the calculator has (ALLOWED_MODULES)
   * README.md and a screenshots/ folder exist
 
+For the repository's own programs/ folder it also checks that each program is
+listed in README.md and in the documentation site's mkdocs.yml.
+
 Exits with status 1 if any check fails.
 """
 
@@ -84,6 +87,17 @@ def check_folder(folder):
     return count, problems + source_problems
 
 
+def check_listed(name):
+    """Return problems for a program missing from the README or the site."""
+    problems = []
+    for listing, entry in (("README.md", "(programs/%s/)"),
+                           ("mkdocs.yml", "programs/%s/README.md")):
+        with open(os.path.join(ROOT, listing), encoding="utf-8") as f:
+            if entry % name not in f.read():
+                problems.append("not listed in %s" % listing)
+    return problems
+
+
 def main(argv):
     programs = argv[1] if len(argv) > 1 else os.path.join(ROOT, "programs")
     folders = sorted(
@@ -99,6 +113,8 @@ def main(argv):
     print("%-30s %6s  %s" % ("program", "lines", "result"))
     for folder in folders:
         count, problems = check_folder(folder)
+        if len(argv) <= 1:
+            problems += check_listed(os.path.basename(folder))
         shown = "-" if count is None else str(count)
         print("%-30s %6s  %s" % (os.path.basename(folder), shown,
                                  "FAIL" if problems else "ok"))
