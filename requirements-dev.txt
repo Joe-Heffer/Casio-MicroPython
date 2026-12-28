@@ -1,1 +1,2 @@
 pillow>=10.1
+pre-commit>=4
