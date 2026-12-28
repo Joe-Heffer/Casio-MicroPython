@@ -31,7 +31,7 @@ Press EXE at `Press EXE for screen test`.
 
 | | |
 |---|---|
-| Lines | 77 of 300 |
+| Lines | 79 of 300 |
 | Modules | `casioplot` |
 | Run time | Not yet measured on the calculator |
 

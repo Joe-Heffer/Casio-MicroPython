@@ -13,7 +13,7 @@ Measures free memory, number precision and speed, and optionally how deep recurs
 
 ## The report
 
-The report is printed and also saved to `bench.txt`. Connect by USB and copy it off the calculator. Casio does not document whether programs can write files: if yours cannot, the program says so and you can scroll back through the printed text. Each run overwrites the file.
+The report is printed, and the program also tries to save it to `bench.txt`. **Expect to read it on the screen:** a third-party fx-CG100 emulator reports that the calculator does not let Python write files, in which case the program says `No report file`. This has not been checked on a real calculator. Scroll back to read or photograph the whole report. Where saving works, each run overwrites the file.
 
 A line reading `n/a` means the calculator does not provide that item, which is useful to know too.
 
@@ -45,7 +45,7 @@ A line reading `n/a` means the calculator does not provide that item, which is u
 
 | | |
 |---|---|
-| Lines | 159 of 300 |
+| Lines | 161 of 300 |
 | Modules | `casioplot`; `gc` and a timer are probed with `__import__()` and may be missing |
 | Run time | Not yet measured on the calculator |
 

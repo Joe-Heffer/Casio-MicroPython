@@ -38,7 +38,7 @@ def show(label, getter):
     try:
         out("%s: %s" % (label, getter()))
     except Exception as error:
-        out("%s: n/a (%s)" % (label, type(error).__name__))
+        out("%s: n/a (%s)" % (label, repr(error)))
 
 
 def fill_heap():
@@ -47,7 +47,7 @@ def fill_heap():
     count = 0
     try:
         while count * BLOCK < MEMORY_CAP:
-            head = (head, bytearray(BLOCK))
+            head = (head, bytes(BLOCK))  # no bytearray on the fx-CG100
             count += 1
     except MemoryError:
         pass
@@ -60,7 +60,7 @@ def largest_block():
     while high - low > 64:
         middle = (low + high) // 2
         try:
-            bytearray(middle)
+            bytes(middle)
             low = middle
         except MemoryError:
             high = middle
@@ -137,7 +137,9 @@ def main():
         try:
             report = open(REPORT_FILE, "w")
         except Exception as error:
-            print("Cannot save report (%s)" % type(error).__name__)
+            print("Cannot save report (%s)" % repr(error))
+    if REPORT_FILE and report is None:
+        print("No report file: read it on screen")
     out("fx-CG100 benchmark")
     # Recursion can crash some devices, so it is off unless asked for.
     deep = ask("Test recursion (may crash)? y/N ")

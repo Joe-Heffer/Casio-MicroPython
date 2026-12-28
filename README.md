@@ -22,12 +22,12 @@ The [documentation site](https://joe-heffer.github.io/Casio-MicroPython/) has th
 
 | Program | Description | Lines | Tested on |
 |---|---|---|---|
-| [benchmark](programs/benchmark/) | Measures free memory, number precision, speed and recursion depth | 159 | Desktop stand-in |
+| [benchmark](programs/benchmark/) | Measures free memory, number precision, speed and recursion depth | 161 | Desktop stand-in |
 | [cellular_automaton](programs/cellular_automaton/) | Elementary cellular automaton (Wolfram rules 0–255), drawn row by row | 111 | Desktop stand-in |
 | [digit_reader](programs/digit_reader/) | Reads handwritten digits with a tiny formula, no training needed on the calculator | 171 | Desktop stand-in |
 | [mandelbrot](programs/mandelbrot/) | Mandelbrot set in colour, drawn column by column | 88 | Desktop stand-in |
-| [screen_test](programs/screen_test/) | Test pattern for the drawing area, text, colours and sharpness | 77 | Desktop stand-in |
-| [sysinfo](programs/sysinfo/) | Reports the Python version and available modules | 108 | Desktop stand-in |
+| [screen_test](programs/screen_test/) | Test pattern for the drawing area, text, colours and sharpness | 79 | Desktop stand-in |
+| [sysinfo](programs/sysinfo/) | Reports the Python version and available modules | 110 | Desktop stand-in |
 
 ## Copying a program to the calculator
 
