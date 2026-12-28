@@ -22,9 +22,12 @@ nav:
   - Try it: try.md
   - Programs:
       - Overview: programs/README.md
+      - programs/benchmark/README.md
       - programs/cellular_automaton/README.md
       - programs/digit_reader/README.md
       - programs/mandelbrot/README.md
+      - programs/screen_test/README.md
+      - programs/sysinfo/README.md
   - Calculator:
       - docs/transfer.md
       - docs/limits.md

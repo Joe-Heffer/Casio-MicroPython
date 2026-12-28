@@ -1,6 +1,6 @@
 # Programs
 
-Each program is a single `.py` file that you copy to the calculator. All three use `casioplot`, and have so far been tested only with the desktop stand-in, not on a calculator or Casio's emulator.
+Each program is a single `.py` file that you copy to the calculator. All of them use `casioplot`, and have so far been tested only with the desktop stand-in, not on a calculator or Casio's emulator.
 
 ## Cellular automaton
 
@@ -25,3 +25,15 @@ Draws the Mandelbrot set in colour across the whole `casioplot` screen, column b
 ![The Mandelbrot set](mandelbrot/screenshots/mandelbrot-desktop.png)
 
 [Details and settings](mandelbrot/README.md)
+
+## Diagnostics
+
+Three programs gather technical information about the calculator. They are separate so that each fits in a small heap.
+
+| Program | What it tells you | Saves to |
+|---|---|---|
+| [sysinfo](sysinfo/README.md) | Python version, modules and functions available | `sysrep.txt` |
+| [benchmark](benchmark/README.md) | Free memory, number precision, speed, recursion depth | `bench.txt` |
+| [screen_test](screen_test/README.md) | Drawing area, text sizes, colours and sharpness | Not saved |
+
+![Screen test](screen_test/screenshots/screen_test-desktop.png)
