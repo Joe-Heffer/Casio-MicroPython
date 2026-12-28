@@ -45,7 +45,7 @@ USB Flash mode lets you copy files off the calculator as well. Copy the contents
 
 ## Testing without a calculator
 
-Casio offers a PC emulator of the fx-CG100. I have not confirmed how it loads `.py` files, so check the emulator’s own help. For quick checks on a laptop, use the desktop stand-in described in the [README](../README.md#development-quick-start).
+Casio offers a PC emulator of the fx-CG100. I have not confirmed how it loads `.py` files, so check the emulator’s own help. For quick checks on a laptop, use the desktop stand-in described in the [development guide](development.md).
 
 ## Sources
 

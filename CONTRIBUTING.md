@@ -39,7 +39,7 @@ sh tools/build_micropython.sh
 python tools/micropython_test.py
 ```
 
-See [What CI checks](README.md#what-ci-checks) for what these tests catch and what they miss.
+See [What CI checks](docs/ci.md) for what these tests catch and what they miss.
 
 Then:
 
