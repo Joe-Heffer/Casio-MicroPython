@@ -1,6 +1,6 @@
 # Development
 
-You need Python 3.10 or later. On Linux or macOS, `make setup` then `make check` does everything below; the commands also work by hand.
+You need Python 3.11 or later. On Linux or macOS, `make setup` then `make check` does everything below; the commands also work by hand.
 
 ```sh
 pip install -r requirements-dev.txt
