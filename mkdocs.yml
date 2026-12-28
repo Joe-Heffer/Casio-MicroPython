@@ -26,6 +26,7 @@ nav:
       - programs/cellar_wisps/README.md
       - programs/cellular_automaton/README.md
       - programs/digit_reader/README.md
+      - programs/game_of_life/README.md
       - programs/mandelbrot/README.md
       - programs/screen_test/README.md
       - programs/sysinfo/README.md
