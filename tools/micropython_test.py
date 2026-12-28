@@ -27,10 +27,10 @@ import subprocess
 import sys
 import tempfile
 
-# The fx-CG100's Python heap size is not published. This is an assumed,
-# deliberately small figure; raise it only once a real calculator shows
-# that more is available (see docs/limits.md).
-HEAP_SIZE = os.environ.get("MICROPYTHON_HEAP", "32k")
+# Casio does not publish the fx-CG100's Python heap size. A third party
+# measured about 1 MB on a real calculator, but this stays far below that
+# so programs remain small (see docs/limits.md).
+HEAP_SIZE = os.environ.get("MICROPYTHON_HEAP", "64k")
 TIMEOUT = 300  # seconds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -53,5 +53,10 @@ def clear_screen():
     _screen.clear()
 
 
+def getkey():
+    # The runner cannot read keys while a program runs, so report BACK (22).
+    return 22
+
+
 def show_screen():
     _screen.show()

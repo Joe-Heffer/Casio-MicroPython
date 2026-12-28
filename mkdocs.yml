@@ -23,6 +23,7 @@ nav:
   - Programs:
       - Overview: programs/README.md
       - programs/benchmark/README.md
+      - programs/cellar_wisps/README.md
       - programs/cellular_automaton/README.md
       - programs/digit_reader/README.md
       - programs/mandelbrot/README.md

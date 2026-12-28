@@ -18,6 +18,10 @@ strings = 0      # draw_string calls
 shows = 0        # show_screen calls
 pending = False  # True if something was drawn after the last show_screen
 
+# getkey() plays these, then returns BACK (22) so that the program ends:
+# no key, turn right, forward, fire (EXE), turn left, back, fire (OK).
+_keys = [None, 25, 14, 95, 23, 34, 24]
+
 
 def _int(name, value):
     if type(value) is not int:
@@ -31,6 +35,10 @@ def _colour(colour):
         _int("colour component", part)
         if part < 0 or part > 255:
             raise ValueError("colour component %d is outside 0..255" % part)
+
+
+def getkey():
+    return _keys.pop(0) if _keys else 22
 
 
 def set_pixel(x, y, colour=(0, 0, 0)):

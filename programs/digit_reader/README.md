@@ -66,7 +66,7 @@ None.
 
 ## Memory notes
 
-Memory is tight. The program passes CI's assumed 32 KB heap, but needs about 31 KB just to compile under MicroPython 1.9.4 on a desktop. Ten sample digits did not fit, so there are five. If the calculator reports a memory error, remove entries from the end of `DIGITS`.
+Memory is tight. The program needs about 31 KB just to compile under MicroPython 1.9.4 on a desktop. Ten sample digits did not fit in 32 KB, so there are five. If the calculator reports a memory error, remove entries from the end of `DIGITS`.
 
 ## Tested on
 

@@ -8,7 +8,9 @@ which has no licence, so none of it is included in this repository. Set
 CG100_EMULATOR to its folder (default: ~/code/Casio-FX-CG100-Emulator).
 
 Each program's screen, including the status bar, is saved as
-emulator-output/<name>.png. input() receives blank lines.
+emulator-output/<name>.png. input() receives blank lines. A program that
+stops drawing but has not ended is taken to be waiting for a key, and is
+sent BACK.
 
 --realtime runs at the emulator's estimate of calculator speed and prints
 how long each program took. Without it, programs run as fast as they can.
@@ -29,11 +31,15 @@ OUTPUT = os.path.join(ROOT, "emulator-output")
 EMULATOR = os.environ.get("CG100_EMULATOR") or os.path.expanduser(
     "~/code/Casio-FX-CG100-Emulator")
 TIMEOUT = 900  # seconds
+IDLE = 10  # seconds without drawing before BACK is pressed
+BACK = 22  # getkey() code
 
 # The emulator's shared screen (cg_shm_t in its cgshm.h): a header, the
 # 384 x 216 RGB565 panel, then what the emulator is waiting for.
 WIDTH, HEIGHT = 384, 216
 MAGIC = 0x43473132
+FRAME_AT = 4  # changes whenever the screen does
+KEY_AT = 8  # the key held down
 PIXELS_AT = 20
 WAIT_AT = PIXELS_AT + WIDTH * HEIGHT * 2
 SHM_SIZE = WAIT_AT + 16 + 256
@@ -74,12 +80,20 @@ def run(interpreter, name, realtime):
                 process.stdin.write(b"\n" * 100)
                 process.stdin.close()
                 wait = 0
+                frame, drawn = None, start
                 while (process.poll() is None
                        and wait not in (WAIT_KEY, WAIT_REPL)):
                     if time.monotonic() - start > TIMEOUT:
                         return "took longer than %d seconds" % TIMEOUT
                     time.sleep(0.05)
-                    with open(shm, "rb") as f:
+                    with open(shm, "r+b") as f:
+                        f.seek(FRAME_AT)
+                        latest = f.read(4)
+                        if latest != frame:
+                            frame, drawn = latest, time.monotonic()
+                        elif time.monotonic() - drawn > IDLE:
+                            f.seek(KEY_AT)
+                            f.write(struct.pack("<I", BACK))
                         f.seek(WAIT_AT)
                         wait = struct.unpack("<I", f.read(4))[0]
                 seconds = time.monotonic() - start

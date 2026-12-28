@@ -14,7 +14,13 @@ Environment variables:
     CASIOPLOT_SAVE=a.png   save the screen to this file when the program ends
     CASIOPLOT_WAIT=1       keep the window open after the program ends
 
-Only the five documented functions are provided. Text is drawn with
+    CASIOPLOT_KEYS=14,95  key codes for getkey() to return, in order
+
+getkey() returns those codes first. After that it returns the keys pressed
+in the window (arrows, Return for EXE, Escape for BACK). With no window it
+returns BACK, so that programs waiting for a key still end.
+
+Only the casioplot functions these programs use are provided. Text is drawn with
 Pillow's built-in font, so its size and shape are approximate.
 """
 
@@ -41,6 +47,14 @@ _fonts = {}
 _window = None
 _label = None
 _photo = None
+
+# Key codes reported for the fx-CG100: 10 x row + column of the key.
+_BACK = 22
+_KEYSYMS = {"Up": 14, "Down": 34, "Left": 23, "Right": 25, "Return": 95,
+            "Escape": _BACK, "BackSpace": _BACK}
+_pressed = []
+_script = [int(code) for code in
+           os.environ.get("CASIOPLOT_KEYS", "").split(",") if code]
 
 
 def _font(size):
@@ -75,7 +89,27 @@ def _open_window():
     _window.resizable(False, False)
     _label = tkinter.Label(_window, border=0)
     _label.pack()
+    _window.bind("<KeyPress>", _on_key)
+    _window.protocol("WM_DELETE_WINDOW", lambda: _pressed.append(_BACK))
     return True
+
+
+def _on_key(event):
+    if event.keysym in _KEYSYMS:
+        _pressed.append(_KEYSYMS[event.keysym])
+
+
+def getkey():
+    """Return the code of a pressed key, or None if there is none."""
+    if _script:
+        return _script.pop(0)
+    if not _window:
+        return _BACK
+    _window.update()
+    if _pressed:
+        return _pressed.pop(0)
+    _window.after(20)  # do not spin the processor while waiting
+    return None
 
 
 def _in_range(x, y):

@@ -2,6 +2,14 @@
 
 Each program is a single `.py` file that you copy to the calculator. All of them use `casioplot`, and have so far been tested only with the desktop stand-in, not on a calculator or Casio's emulator.
 
+## Cellar Wisps
+
+A small first-person maze shooter. Zap the wisps and find the green door.
+
+![The maze in Cellar Wisps](cellar_wisps/screenshots/cellar_wisps.png)
+
+[Details and controls](cellar_wisps/README.md)
+
 ## Cellular automaton
 
 Draws one of Wolfram's 256 elementary cellular automata, row by row. The default, Rule 30, grows a chaotic triangle from a single live cell. It asks for a rule number when it starts; you can change the cell size and the starting row in the file.
