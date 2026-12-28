@@ -14,6 +14,17 @@ MicroPython programs for the Casio fx-CG100 graphing calculator, with tools to c
 
 Each program is a single `.py` file of no more than 300 lines, the limit for one file in the calculator’s Python app. Graphics use Casio’s `casioplot` module. The `turtle` and `matplotlib.pyplot` modules are also available on the calculator.
 
+## Try it in your browser
+
+The [documentation site](https://joe-heffer.github.io/Casio-MicroPython/) has these pages and a [runner](https://joe-heffer.github.io/Casio-MicroPython/try/) that runs the programs, or your own code, on a simulated `casioplot` screen. It is not a calculator emulator.
+
+To build or preview the site on your computer:
+
+```sh
+pip install -r requirements-docs.txt
+python tools/build_site.py --serve
+```
+
 ## Programs
 
 | Program | Description | Lines | Tested on |
@@ -35,6 +46,8 @@ tools/
     build_micropython.sh builds MicroPython 1.9.4 (the calculator's version)
     micropython_test.py compiles and runs each program under MicroPython 1.9.4
     micropython/        strict casioplot stand-in used by micropython_test.py
+    build_site.py       builds the documentation site and browser runner
+site-src/               the runner page and its scripts
 docs/
     transfer.md         copying programs to the calculator
     limits.md           memory, speed, screen and module limits

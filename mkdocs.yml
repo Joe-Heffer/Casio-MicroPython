@@ -1,0 +1,42 @@
+site_name: Casio MicroPython
+site_description: MicroPython programs for the Casio fx-CG100, with an in-browser runner
+site_url: https://joe-heffer.github.io/Casio-MicroPython/
+repo_url: https://github.com/Joe-Heffer/Casio-MicroPython
+edit_uri: ""
+docs_dir: .site-build
+site_dir: site
+
+theme:
+  name: material
+  font: false
+  features:
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+
+nav:
+  - Home: README.md
+  - Try it: try.md
+  - Programs:
+      - programs/cellular_automaton/README.md
+      - programs/mandelbrot/README.md
+  - Calculator:
+      - docs/transfer.md
+      - docs/limits.md
+  - Contributing:
+      - CONTRIBUTING.md
+      - docs/program-readme-template.md
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+
+extra_css:
+  - assets/runner.css
+extra_javascript:
+  - path: assets/runner-loader.js
+    type: module

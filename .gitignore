@@ -223,3 +223,7 @@ __marimo__/
 smoke-output/
 casioplot*.png
 .micropython/
+
+# Documentation site build
+.site-build/
+.micropython-wasm/

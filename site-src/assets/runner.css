@@ -1,0 +1,16 @@
+.runner-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#runner label { display: inline-block; font-weight: 700; }
+#runner textarea {
+  box-sizing: border-box; width: 100%; resize: vertical; padding: .5rem; tab-size: 4;
+  font-family: var(--md-code-font-family, monospace); font-size: .7rem;
+  color: var(--md-code-fg-color); background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+}
+#runner button:disabled { opacity: .4; cursor: default; }
+#screen {
+  display: block; width: 100%; max-width: 768px; aspect-ratio: 2 / 1;
+  background: #fff; image-rendering: pixelated;
+  border: .5rem solid #2b2728; border-radius: .25rem; box-sizing: content-box;
+}
+#console { max-height: 12rem; overflow: auto; white-space: pre-wrap; }
+#console:empty, #warnings:empty { display: none; }
