@@ -1,0 +1,27 @@
+# Programs
+
+Each program is a single `.py` file that you copy to the calculator. All three use `casioplot`, and have so far been tested only with the desktop stand-in, not on a calculator or Casio's emulator.
+
+## Cellular automaton
+
+Draws one of Wolfram's 256 elementary cellular automata, row by row. The default, Rule 30, grows a chaotic triangle from a single live cell. You can change the rule, the cell size and the starting row.
+
+![Rule 30](cellular_automaton/screenshots/cellular_automaton-desktop.png)
+
+[Details and settings](cellular_automaton/README.md)
+
+## Digit reader
+
+Reads handwritten digits with a tiny formula by Miles Cranmer, with no training on the calculator. It draws five sample digits from the MNIST test set and writes its guess under each, green if right and red if wrong. It gets four of the five right. Memory is tight, so see its notes before you add samples.
+
+![Five digits and the guesses](digit_reader/screenshots/digit_reader.png)
+
+[Details and accuracy](digit_reader/README.md)
+
+## Mandelbrot
+
+Draws the Mandelbrot set in colour across the whole `casioplot` screen, column by column. You can change the region and the number of iterations to zoom in.
+
+![The Mandelbrot set](mandelbrot/screenshots/mandelbrot-desktop.png)
+
+[Details and settings](mandelbrot/README.md)
