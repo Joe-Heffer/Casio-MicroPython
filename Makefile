@@ -1,4 +1,4 @@
-.PHONY: setup check lint test micropython site serve run
+.PHONY: setup check lint test micropython emulator site serve run
 
 # Uses .venv/ if `make setup` has created it, otherwise the system Python.
 VENV_PYTHON := $(CURDIR)/.venv/bin/python
@@ -20,6 +20,9 @@ test:  ## Desktop smoke test; screens are saved in smoke-output/
 micropython:  ## Run programs under MicroPython 1.9.4 (first run builds it)
 	sh tools/build_micropython.sh
 	$(PYTHON) tools/micropython_test.py
+
+emulator:  ## Optional: run in a separate fx-CG100 emulator (docs/development.md)
+	$(PYTHON) tools/emulator_test.py
 
 site:  ## Build the documentation site into site/
 	$(PYTHON) tools/build_site.py

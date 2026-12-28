@@ -227,3 +227,6 @@ casioplot*.png
 # Documentation site build
 .site-build/
 .micropython-wasm/
+
+# Screens from tools/emulator_test.py
+emulator-output/
