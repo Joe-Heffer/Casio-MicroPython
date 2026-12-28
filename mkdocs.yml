@@ -21,6 +21,7 @@ nav:
   - Home: README.md
   - Try it: try.md
   - Programs:
+      - Overview: programs/README.md
       - programs/cellular_automaton/README.md
       - programs/digit_reader/README.md
       - programs/mandelbrot/README.md

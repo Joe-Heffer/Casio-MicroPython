@@ -44,6 +44,7 @@ See [What CI checks](docs/ci.md) for what these tests catch and what they miss.
 Then:
 
 * Add your program to the table in the top-level [README.md](README.md), and its README to `nav` in `mkdocs.yml`.
+* Describe it in [programs/README.md](programs/README.md).
 * Tick the “Tested on” boxes in your program’s README honestly.
 
 ## Licence
