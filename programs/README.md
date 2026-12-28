@@ -30,7 +30,7 @@ Draws the Mandelbrot set in colour across the whole `casioplot` screen, column b
 
 Three programs gather technical information about the calculator. They are separate so that each fits in a small heap.
 
-| Program | What it tells you | Saves to |
+| Program | What it tells you | Tries to save to |
 |---|---|---|
 | [sysinfo](sysinfo/README.md) | Python version, modules and functions available | `sysrep.txt` |
 | [benchmark](benchmark/README.md) | Free memory, number precision, speed, recursion depth | `bench.txt` |

@@ -41,7 +41,7 @@ def show(label, getter):
     try:
         out("%s: %s" % (label, getter()))
     except Exception as error:
-        out("%s: n/a (%s)" % (label, type(error).__name__))
+        out("%s: n/a (%s)" % (label, repr(error)))
 
 
 def names(label, thing):
@@ -49,7 +49,7 @@ def names(label, thing):
         found = [n for n in dir(thing) if not n.startswith("__")]
         out("%s (%d): %s" % (label, len(found), " ".join(sorted(found))))
     except Exception as error:
-        out("%s: n/a (%s)" % (label, type(error).__name__))
+        out("%s: n/a (%s)" % (label, repr(error)))
 
 
 def system_info():
@@ -77,7 +77,7 @@ def module_info():
         try:
             help("modules")
         except Exception as error:
-            print("n/a (%s)" % type(error).__name__)
+            print("n/a (%s)" % repr(error))
     names("builtins", load("builtins"))
     names("casioplot", casioplot)
     names("math", math)
@@ -90,7 +90,9 @@ def main():
         try:
             report = open(REPORT_FILE, "w")
         except Exception as error:
-            print("Cannot save report (%s)" % type(error).__name__)
+            print("Cannot save report (%s)" % repr(error))
+    if REPORT_FILE and report is None:
+        print("No report file: read it on screen")
     out("fx-CG100 system info")
     for section in (system_info, module_info):
         try:

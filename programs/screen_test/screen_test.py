@@ -24,7 +24,7 @@ def show(label, getter):
     try:
         print("%s: %s" % (label, getter()))
     except Exception as error:
-        print("%s: n/a (%s)" % (label, type(error).__name__))
+        print("%s: n/a (%s)" % (label, repr(error)))
 
 
 def screen_info():
@@ -53,9 +53,11 @@ def screen_test():
     draw_string(4, 4, "0,0", (0, 0, 0), "small")
     draw_string(right - 50, bottom - 16, "%d,%d" % (right, bottom),
                 (0, 0, 0), "small")
-    for i, size in enumerate(("small", "medium", "large")):
+    for i in range(3):
+        size = ("small", "medium", "large")[i]
         draw_string(60 + i * 100, 16, size, (0, 0, 0), size)
-    for row, mask in enumerate(((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1))):
+    for row in range(4):
+        mask = ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1))[row]
         for x in range(256):
             colour = (x * mask[0], x * mask[1], x * mask[2])
             for y in range(48 + row * 28, 72 + row * 28):
