@@ -70,6 +70,8 @@ gc.collect()
 print(gc.mem_free())
 ```
 
+The [benchmark](../programs/benchmark/README.md) program measures this and more, and [sysinfo](../programs/sysinfo/README.md) lists the modules present.
+
 General advice for a small device:
 
 * Avoid building large lists, such as one entry per pixel. Draw as you go.

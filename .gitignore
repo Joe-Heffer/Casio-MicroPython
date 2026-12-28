@@ -230,3 +230,7 @@ casioplot*.png
 
 # Screens from tools/emulator_test.py
 emulator-output/
+
+# Reports written by programs/sysinfo and programs/benchmark
+sysrep.txt
+bench.txt

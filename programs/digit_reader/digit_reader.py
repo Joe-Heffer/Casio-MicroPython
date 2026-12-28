@@ -49,15 +49,11 @@ CODES = ("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
          "abcdefghijklmnopqrstuvwxyz+-")
 
 
-def unpack(packed):
-    # Return 784 ink values from 0 to 255.
-    image = bytearray(786)
-    for n in range(len(packed)):
-        v = CODES.index(packed[n])
-        image[3 * n] = (v >> 4) * 85
-        image[3 * n + 1] = (v >> 2 & 3) * 85
-        image[3 * n + 2] = (v & 3) * 85
-    return image
+def ink_at(packed, n):
+    # Ink value from 0 to 255 of pixel n. Decoding one at a time avoids
+    # a 784-byte buffer: the fx-CG100 has no bytearray.
+    v = CODES.index(packed[n // 3])
+    return (v >> (4 - 2 * (n % 3)) & 3) * 85
 
 
 def make_weight(code, power):
@@ -91,9 +87,9 @@ def slope(f, n):
     return (f(high) - f(low)) / (high - low)
 
 
-def features(image):
+def features(packed):
     def x(r, c):
-        return image[r * 28 + c]
+        return ink_at(packed, r * 28 + c)
 
     def down(r, c):
         return slope(lambda n: x(n, c), r)
@@ -137,8 +133,8 @@ def features(image):
     return out
 
 
-def classify(image):
-    found = features(image)
+def classify(packed):
+    found = features(packed)
     scores = []
     for digit in range(10):
         total = 0.0
@@ -153,15 +149,15 @@ def main():
     width = SCREEN_WIDTH // len(DIGITS)
     top = (SCREEN_HEIGHT - 28 * SCALE) // 2 - 10
     for k in range(len(DIGITS)):
-        image = unpack(DIGITS[k])
+        packed = DIGITS[k]
         left = k * width + (width - 28 * SCALE) // 2
         for n in range(784 * SCALE * SCALE):
             row, col = divmod(n, 28 * SCALE)
-            level = 255 - image[row // SCALE * 28 + col // SCALE]
+            level = 255 - ink_at(packed, row // SCALE * 28 + col // SCALE)
             if level < 255:
                 set_pixel(left + col, top + row, (level, level, level))
         show_screen()
-        guess = classify(image)
+        guess = classify(packed)
         colour = (0, 140, 0) if guess == k else (220, 0, 0)
         draw_string(left, top + 28 * SCALE + 4, "Says %d" % guess,
                     colour, "small")
