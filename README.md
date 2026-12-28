@@ -22,6 +22,7 @@ The [documentation site](https://joe-heffer.github.io/Casio-MicroPython/) has th
 
 | Program | Description | Lines | Tested on |
 |---|---|---|---|
+| [cellar_wisps](programs/cellar_wisps/) | First-person maze shooter: zap the wisps and find the way out | 258 | Desktop stand-in |
 | [cellular_automaton](programs/cellular_automaton/) | Elementary cellular automaton (Wolfram rules 0–255), drawn row by row | 111 | Desktop stand-in |
 | [digit_reader](programs/digit_reader/) | Reads handwritten digits with a tiny formula, no training needed on the calculator | 171 | Desktop stand-in |
 | [mandelbrot](programs/mandelbrot/) | Mandelbrot set in colour, drawn column by column | 88 | Desktop stand-in |

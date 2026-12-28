@@ -1,6 +1,14 @@
 # Programs
 
-Each program is a single `.py` file that you copy to the calculator. All three use `casioplot`, and have so far been tested only with the desktop stand-in, not on a calculator or Casio's emulator.
+Each program is a single `.py` file that you copy to the calculator. All of them use `casioplot`, and have so far been tested only with the desktop stand-in, not on a calculator or Casio's emulator.
+
+## Cellar Wisps
+
+A small first-person maze shooter. Zap the wisps and find the green door.
+
+![The maze in Cellar Wisps](cellar_wisps/screenshots/cellar_wisps.png)
+
+[Details and controls](cellar_wisps/README.md)
 
 ## Cellular automaton
 
