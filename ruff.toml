@@ -1,6 +1,6 @@
 # Programs run on MicroPython 1.9.4, so do not enable rules that modernise
 # syntax (such as UP, which suggests f-strings).
-target-version = "py310"
+target-version = "py311"
 line-length = 100
 
 [lint]

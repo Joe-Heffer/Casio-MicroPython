@@ -3,7 +3,7 @@
 Pull requests and pushes to `main` run these checks on GitHub Actions. A lint job also runs the [pre-commit](https://pre-commit.com/) hooks (whitespace, YAML, ruff, actionlint and the first check below).
 
 1. **Limits and layout** (`tools/check_programs.py`): 300 lines, 255 characters per line, ASCII only, no f-strings, imports only from `casioplot`, `math`, `random`, `turtle` and `matplotlib.pyplot`, and a listing in the [README](../README.md) and `mkdocs.yml`.
-2. **Desktop smoke test** (`tools/smoke_test.py`) on Python 3.10 and 3.13: each `casioplot` program runs to the end with the Pillow stand-in, and the final screen is uploaded as a build artefact so you can look at it.
+2. **Desktop smoke test** (`tools/smoke_test.py`) on Python 3.11 and 3.15: each `casioplot` program runs to the end with the Pillow stand-in, and the final screen is uploaded as a build artefact so you can look at it.
 3. **MicroPython 1.9.4** (`tools/micropython_test.py`): CI builds the same MicroPython version as the calculator from source. Every program must compile with its `mpy-cross` compiler. Each `casioplot` program then runs to the end in that interpreter with a 32 KB heap and a strict `casioplot` stand-in, which rejects:
     * non-integer coordinates
     * colours that are not three integers from 0 to 255

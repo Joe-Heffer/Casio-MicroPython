@@ -1,6 +1,6 @@
 # Development
 
-You need Python 3.10 or later. On Linux or macOS, `make setup` then `make check` does everything below; the commands also work by hand.
+You need Python 3.11 or later. On Linux or macOS, `make setup` then `make check` does everything below; the commands also work by hand.
 
 ```sh
 pip install -r requirements-dev.txt
@@ -26,6 +26,22 @@ If you want a fuller desktop emulation with a calculator frame, see [uniwix/casi
 
 See [What CI checks](ci.md) for what these tests catch and what they miss.
 
+## Optional: a closer emulator (Linux)
+
+[pianoplayer1224/Casio-FX-CG100-Emulator](https://github.com/pianoplayer1224/Casio-FX-CG100-Emulator) runs MicroPython 1.9.4 with the calculator's missing builtins left out, its fonts and an estimate of its speed, which its author says were measured on a real fx-CG100. It runs Python only, not Casio's operating system. It has no licence, so it is not part of this repository and CI does not use it. It needs git, make, rsync, `gcc -m32` and SDL2.
+
+```sh
+git clone https://github.com/pianoplayer1224/Casio-FX-CG100-Emulator ~/code/Casio-FX-CG100-Emulator
+~/code/Casio-FX-CG100-Emulator/emu/port.sh restore
+~/code/Casio-FX-CG100-Emulator/emu/build.sh
+
+make emulator                               # screens go to emulator-output/
+python tools/emulator_test.py --realtime    # also estimate how long each takes
+~/code/Casio-FX-CG100-Emulator/emu/cg100 programs/mandelbrot/mandelbrot.py   # in a window
+```
+
+Set `CG100_EMULATOR` if you cloned it elsewhere.
+
 ## Documentation site
 
 To build or preview the [site](https://joe-heffer.github.io/Casio-MicroPython/) on your computer:
@@ -48,6 +64,7 @@ tools/
     smoke_test.py       runs each casioplot program headless
     build_micropython.sh builds MicroPython 1.9.4 (the calculator's version)
     micropython_test.py compiles and runs each program under MicroPython 1.9.4
+    emulator_test.py    optional run in a separate fx-CG100 Python emulator
     micropython/        strict casioplot stand-in used by micropython_test.py
     build_site.py       builds the documentation site and browser runner
 site-src/               the runner page and its scripts
