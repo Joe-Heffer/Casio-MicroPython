@@ -29,7 +29,7 @@ and [docs/limits.md](docs/limits.md).
 - At most 300 lines, 255 characters per line, ASCII only.
 - Import only `casioplot`, `math`, `random`, `turtle`, `matplotlib.pyplot`.
 - Pass `int` coordinates and colours to `casioplot`; finish with `show_screen()`.
-- Memory is small (CI assumes a 32 KB heap): draw as you go.
+- Memory is small (CI assumes a 64 KB heap): draw as you go.
 - British English in comments, documentation and on-screen text.
 
 ## Adding a program

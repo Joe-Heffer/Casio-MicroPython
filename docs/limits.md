@@ -11,10 +11,10 @@ These are the limits that matter when writing programs for this repository. Wher
 | `casioplot` drawing area | 384 × 192 pixels (x 0–383, y 0–191) | Casio user’s guide; not yet checked on hardware by this project |
 | Full display | 384 × 216 dots | Casio product page |
 | `turtle` window | x −192 to 191, y −95 to 96 | Casio user’s guide |
-| Python heap (RAM) | Unknown | No published figure found |
+| Python heap (RAM) | About 1 MB | Not published by Casio; measured on an fx-CG100 by a third party, not by this project |
 | Speed | Unknown | No published figure found |
 
-`tools/check_programs.py` enforces the line count, line length, ASCII and module rules. `tools/micropython_test.py` runs each program under MicroPython 1.9.4 with an assumed 32 KB heap; change that figure in the script if a real calculator shows a different one.
+`tools/check_programs.py` enforces the line count, line length, ASCII and module rules. `tools/micropython_test.py` runs each program under MicroPython 1.9.4 with a 64 KB heap, deliberately far below the measured figure.
 
 ## Screen size
 
@@ -62,7 +62,7 @@ MicroPython 1.9.4 is older than most desktop Python and lacks some features:
 
 ## Memory and speed
 
-There is no published heap size. If `gc` is available on your calculator, you can measure free memory with:
+Casio publishes no heap size. The author of [a third-party emulator](https://github.com/pianoplayer1224/Casio-FX-CG100-Emulator) reports filling about 960 KB on a real fx-CG100 before `MemoryError`. The same author reports that it has no `gc` module. If `gc` is available on your calculator, you can measure free memory with:
 
 ```python
 import gc

@@ -6,6 +6,12 @@ A small first-person maze shooter in the style of early 1990s games. Find the gr
 
 *Screenshot source: desktop stand-in (`tools/casioplot.py`). Text and colours may differ slightly on the calculator.*
 
+![A wisp down a corridor](screenshots/emulator_wisp.png)
+![A wisp close up](screenshots/emulator_wisp_close.png)
+![After zapping it](screenshots/emulator_zap.png)
+
+*Screenshot source: [third-party emulator](../../docs/development.md), with the calculator's fonts.*
+
 ## Running it
 
 * **Calculator:** copy `cellar_wisps.py` to the calculator (see [docs/transfer.md](../../docs/transfer.md)) and run it from the Python app.
@@ -44,7 +50,7 @@ The game is turn based: wisps only move when you do. Press a key, wait for the s
 
 ## Memory notes
 
-**This program does not fit the 32 KB heap that CI assumes.** In CI's 64-bit MicroPython 1.9.4 it needs about 48 KB, mostly to compile the source. The calculator's heap size is not published, and its memory use per object may differ, so whether it runs there is not yet known. If it stops with `MemoryError`, it does not fit.
+In CI's 64-bit MicroPython 1.9.4 this program needs about 48 KB, mostly to compile the source. That is within CI's 64 KB limit and well within the roughly 1 MB [measured on a real fx-CG100](../../docs/limits.md#memory-and-speed) by a third party.
 
 To keep memory use down, each of the 48 screen columns is stored as one integer, and only the rows that change are redrawn. The first frame paints the whole view and is the slowest.
 

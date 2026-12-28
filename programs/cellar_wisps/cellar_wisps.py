@@ -205,10 +205,10 @@ def fire(px, py, angle, wisps):
 def main():
     px, py, angle = 2.5, 2.5, 0.0
     health, bolts = HEALTH, BOLTS
-    wisps = [[x + 0.5, y + 0.5] for y, row in enumerate(LEVEL)
-             for x, cell in enumerate(row) if cell == "w"]
+    wisps = [[x + 0.5, y + 0.5] for y in range(len(LEVEL))
+             for x in range(len(LEVEL[y])) if LEVEL[y][x] == "w"]
     draw_string(280, VIEW + 4, "BACK: quit", INK, "small")
-    message = "Find the green door"
+    message = "Find the door"
     result = None
     while True:
         render(px, py, angle, wisps)
@@ -216,7 +216,7 @@ def main():
         for i in range(COLUMNS):
             paint(i)
         crosshair(False)
-        status("Health %d  Bolts %d  Wisps %d  %s"
+        status("Health %d Bolts %d Wisps %d %s"
                % (health, bolts, len(wisps), message))
         show_screen()
         if result:

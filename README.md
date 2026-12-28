@@ -7,7 +7,7 @@
 [![Lines ≤ 300](https://img.shields.io/badge/lines%20per%20program-%E2%89%A4%20300-orange)](docs/limits.md)
 [![ASCII only](https://img.shields.io/badge/charset-ASCII%20only-lightgrey)](docs/limits.md)
 [![f-strings: none](https://img.shields.io/badge/f--strings-none%20allowed-red)](docs/limits.md)
-[![Heap 32 KB](https://img.shields.io/badge/CI%20heap-32%20KB-yellow)](docs/ci.md)
+[![Heap 64 KB](https://img.shields.io/badge/CI%20heap-64%20KB-yellow)](docs/ci.md)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 MicroPython programs for the Casio fx-CG100 graphing calculator, with tools to check and run them on a laptop.
