@@ -4,7 +4,7 @@ Each program is a single `.py` file that you copy to the calculator. All three u
 
 ## Cellular automaton
 
-Draws one of Wolfram's 256 elementary cellular automata, row by row. The default, Rule 30, grows a chaotic triangle from a single live cell. You can change the rule, the cell size and the starting row.
+Draws one of Wolfram's 256 elementary cellular automata, row by row. The default, Rule 30, grows a chaotic triangle from a single live cell. It asks for a rule number when it starts; you can change the cell size and the starting row in the file.
 
 ![Rule 30](cellular_automaton/screenshots/cellular_automaton-desktop.png)
 

@@ -26,11 +26,11 @@ Thank you for adding a program. Please follow these rules so that every program 
 
 ## Before you open a pull request
 
-Run the same checks as CI:
+Run the same checks as CI. On Linux or macOS, `make setup` (once) and `make check` do this, and install a pre-commit hook. By hand:
 
 ```sh
 pip install -r requirements-dev.txt
-python tools/check_programs.py
+pre-commit run --all-files
 python -m compileall -q programs tools
 python tools/smoke_test.py
 
@@ -43,8 +43,8 @@ See [What CI checks](README.md#what-ci-checks) for what these tests catch and wh
 
 Then:
 
-* Add your program to the table in the top-level [README.md](README.md).
-* Describe it in [programs/README.md](programs/README.md) and add its page to `nav` in `mkdocs.yml`, so the documentation site lists it.
+* Add your program to the table in the top-level [README.md](README.md), and its README to `nav` in `mkdocs.yml`.
+* Describe it in [programs/README.md](programs/README.md).
 * Tick the “Tested on” boxes in your program’s README honestly.
 
 ## Licence
