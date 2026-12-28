@@ -60,7 +60,7 @@ None.
 
 | | |
 |---|---|
-| Lines | 171 of 300 |
+| Lines | 167 of 300 |
 | Modules | `casioplot`, `math` |
 | Run time | Not yet measured on a calculator |
 
