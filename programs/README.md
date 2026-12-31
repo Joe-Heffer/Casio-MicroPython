@@ -44,6 +44,14 @@ Draws the Mandelbrot set in colour across the whole `casioplot` screen, column b
 
 [Details and settings](mandelbrot/README.md)
 
+## Modular forms
+
+Draws the modular forms E4, E6 and Delta, the j-function or the tiling they share, on the half-plane or in a disc. It asks which you want, then draws in blocks and sharpens.
+
+![Delta on the Poincare disc](modular_forms/screenshots/disc.png)
+
+[Details and settings](modular_forms/README.md) and [the mathematics](../docs/modular-forms.md)
+
 ## Diagnostics
 
 Three programs gather technical information about the calculator. They are separate so that each fits in a small heap.

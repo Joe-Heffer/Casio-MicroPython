@@ -28,6 +28,7 @@ The [documentation site](https://joe-heffer.github.io/Casio-MicroPython/) has th
 | [digit_reader](programs/digit_reader/) | Reads handwritten digits with a tiny formula, no training needed on the calculator | 171 | Desktop stand-in |
 | [game_of_life](programs/game_of_life/) | Conway’s Game of Life with a glider gun and other patterns | 174 | Desktop stand-in |
 | [mandelbrot](programs/mandelbrot/) | Mandelbrot set in colour, drawn column by column | 88 | Desktop stand-in |
+| [modular_forms](programs/modular_forms/) | Colour pictures of modular forms: E4, E6, Delta, j and the modular tiling | 230 | Desktop stand-in |
 | [screen_test](programs/screen_test/) | Test pattern for the drawing area, text, colours and sharpness | 79 | Desktop stand-in |
 | [sysinfo](programs/sysinfo/) | Reports the Python version and available modules | 110 | Desktop stand-in |
 
