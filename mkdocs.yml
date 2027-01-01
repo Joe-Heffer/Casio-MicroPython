@@ -28,8 +28,11 @@ nav:
       - programs/digit_reader/README.md
       - programs/game_of_life/README.md
       - programs/mandelbrot/README.md
+      - programs/modular_forms/README.md
       - programs/screen_test/README.md
       - programs/sysinfo/README.md
+  - Background:
+      - docs/modular-forms.md
   - Calculator:
       - docs/transfer.md
       - docs/limits.md
